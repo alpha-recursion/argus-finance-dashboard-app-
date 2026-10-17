@@ -87,6 +87,68 @@ class BankSmsParserTest {
     }
 
     @Test
+    fun parsesKotakUpiCredit() {
+        val parsed = BankSmsParser.parse(
+            "Received Rs.57000.00 in your Kotak Bank AC 6789 from ARJUN MAHESH KULKARNI on 21-08-26.UPI Ref:900000000007",
+            ist
+        )!!
+        assertEquals(57000.0, parsed.amount, 0.001)
+        assertEquals(TransactionType.INCOME, parsed.type)
+        assertEquals("Arjun Mahesh Kulkarni", parsed.counterparty)
+        assertEquals(day(2026, 8, 21), parsed.dayMs)
+        assertEquals("900000000007", parsed.upiRef)
+        assertEquals(SmsBank.KOTAK, parsed.bank)
+        assertTrue(parsed.isConfident)
+        assertFalse(parsed.isReversal)
+
+        val truncated = BankSmsParser.parse(
+            "Received Rs.100.00 in your Kotak Bank AC 3456 from MEERA VISHWANATHAN on 24-08-26.UPI Ref:900000000005",
+            ist
+        )!!
+        assertEquals("Meera Vishwanathan", truncated.counterparty)
+        assertEquals("900000000005", truncated.upiRef)
+    }
+
+    @Test
+    fun parsesBoiUpiCredit() {
+        val parsed = BankSmsParser.parse(
+            "BOI -  Rs.5000.00 Credited to your Ac XX2468 on 12-10-26 by UPI ref No.900000000006.Avl Bal 12345.67",
+            ist
+        )!!
+        assertEquals(5000.0, parsed.amount, 0.001)
+        assertEquals(TransactionType.INCOME, parsed.type)
+        assertNull(parsed.counterparty)
+        assertEquals(day(2026, 10, 12), parsed.dayMs)
+        assertEquals("900000000006", parsed.upiRef)
+        assertEquals(SmsBank.BOI, parsed.bank)
+        assertTrue(parsed.isConfident)
+    }
+
+    @Test
+    fun parsesKotakReversal() {
+        val parsed = BankSmsParser.parse(
+            "Rs.64.00 is credited to Kotak Bank a/c no. 3456 on 19-07-26 as a reversal of debit transaction " +
+                "(UPI Ref no 900000000002).",
+            ist
+        )!!
+        assertEquals(64.0, parsed.amount, 0.001)
+        assertEquals(TransactionType.INCOME, parsed.type)
+        assertTrue(parsed.isReversal)
+        assertEquals("900000000002", parsed.upiRef)
+        assertEquals(day(2026, 7, 19), parsed.dayMs)
+        assertEquals(SmsBank.KOTAK, parsed.bank)
+    }
+
+    @Test
+    fun ignoresCreditCardBillPayments() {
+        val card = "Payment of INR 2375.65 is credited to your Kotak Bank Credit Card x1234 on 21-AUG-2026. " +
+            "Available Credit limit is INR 66000."
+        assertNull(BankSmsParser.parse(card, ist))
+        // Not offered as an "unrecognised" example to teach either.
+        assertFalse(BankSmsParser.looksLikeTransaction(card))
+    }
+
+    @Test
     fun ignoresMessagesThatDidNotMoveMoney() {
         assertNull(BankSmsParser.parse("123456 is your OTP for UPI transaction of Rs.500.00. Do not share.", ist))
         assertNull(BankSmsParser.parse("Rahul has requested Rs.200.00 from you on UPI. Pay or decline.", ist))

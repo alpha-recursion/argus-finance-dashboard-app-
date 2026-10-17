@@ -44,6 +44,53 @@ class SmsImportPlannerTest {
         rules: List<MerchantRuleEntity> = emptyList()
     ) = SmsImportPlanner.plan(messages, imported, existing, rules, categories, ist)
 
+    private val kotakFailedPayment = RawSms(
+        id = 30,
+        sender = "JD-KOTAKB-S",
+        body = "Sent Rs.64.00 from Kotak Bank A/c X3456 to SOME SHOP on 19-07-26. UPI Ref 900000000002.",
+        receivedAt = at(19, 10)
+    )
+    private val kotakReversal = RawSms(
+        id = 31,
+        sender = "JD-KOTAKB-S",
+        body = "Rs.64.00 is credited to Kotak Bank a/c no. 3456 on 19-07-26 as a reversal of debit transaction " +
+            "(UPI Ref no 900000000002).",
+        receivedAt = at(19, 11)
+    )
+    private val paymentKey = "ref:KOTAK:EXPENSE:900000000002"
+
+    @Test
+    fun verifiedCreditIsSelectedByDefault() {
+        val credit = RawSms(32, "JD-KOTAKB-S", "Received Rs.100.00 in your Kotak Bank AC 3456 from MEERA VISHWANATHAN on 24-08-26.UPI Ref:900000000005", at(24, 9))
+        val item = plan(listOf(credit)).groups.single().items.single()
+        assertEquals(TransactionType.INCOME, item.parsed.type)
+        assertTrue(item.selectedByDefault)
+    }
+
+    @Test
+    fun reversalOfImportedPaymentCancelsIt() {
+        val group = plan(listOf(kotakReversal), imported = setOf(paymentKey)).groups.single()
+        val item = group.items.single()
+        assertEquals(paymentKey, item.cancelsKey)
+        assertTrue(group.cancelsPayment)
+        assertTrue(item.selectedByDefault)
+        assertFalse(item.looksLikeSelfTransfer)
+    }
+
+    @Test
+    fun paymentAndReversalInOneScanAreBothSkipped() {
+        val result = plan(listOf(kotakFailedPayment, kotakReversal, kotakPerson))
+        assertEquals(listOf("Nikhil Anand Joshi"), result.groups.map { it.title })
+    }
+
+    @Test
+    fun reversalWithoutItsPaymentWaitsUnticked() {
+        val item = plan(listOf(kotakReversal)).groups.single().items.single()
+        assertEquals(null, item.cancelsKey)
+        assertTrue(item.isUnmatchedReversal)
+        assertFalse(item.selectedByDefault)
+    }
+
     @Test
     fun findsRealKotakAndBoiPayments() {
         val result = plan(listOf(boiFood, kotakPerson))
