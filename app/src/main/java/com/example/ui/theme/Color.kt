@@ -2,7 +2,7 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Pennywise design tokens (redesign v4): light grey canvas, white cards, navy for dark surfaces,
+// Argus design tokens (redesign v4): light grey canvas, white cards, navy for dark surfaces,
 // one purple accent, green kept for income and good states. Text colours are at least 4.5:1 on
 // white (WCAG AA); bright fills are only used as fills.
 

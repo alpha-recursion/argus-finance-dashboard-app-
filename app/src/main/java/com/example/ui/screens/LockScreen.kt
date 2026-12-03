@@ -52,7 +52,7 @@ fun LockScreen(onUnlock: () -> Unit) {
                 Icon(Icons.Default.Lock, contentDescription = null, tint = Accent, modifier = Modifier.size(32.dp))
             }
             Spacer(modifier = Modifier.height(Space.s))
-            Text("Pennywise is locked", style = MaterialTheme.typography.titleLarge, color = Ink)
+            Text("Argus is locked", style = MaterialTheme.typography.titleLarge, color = Ink)
             Text(
                 "Unlock with your fingerprint, face or phone PIN.",
                 style = MaterialTheme.typography.bodyMedium,

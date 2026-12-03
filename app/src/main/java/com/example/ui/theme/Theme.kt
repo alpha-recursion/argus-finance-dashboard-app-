@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.dp
 
-// Material roles mapped onto the Pennywise tokens, so default components (dialogs, menus,
+// Material roles mapped onto the Argus tokens, so default components (dialogs, menus,
 // date picker, switches) match the custom ones.
 private val PennywiseColorScheme = lightColorScheme(
     primary = Accent,

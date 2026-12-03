@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 /**
- * App lock: when on, Pennywise asks for the phone's own unlock (fingerprint, face or screen PIN)
+ * App lock: when on, Argus asks for the phone's own unlock (fingerprint, face or screen PIN)
  * when it opens or returns after a short time away, and hides its content from screenshots and
  * the recent-apps view.
  */

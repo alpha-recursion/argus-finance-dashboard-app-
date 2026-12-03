@@ -359,7 +359,7 @@ fun SettingsScreen(
                     subtitle = "Save to Drive, Downloads, …",
                     onClick = {
                         val date = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-                        exportLauncher.launch("pennywise-backup-$date.json")
+                        exportLauncher.launch("argus-backup-$date.json")
                     },
                     modifier = Modifier.testTag("export_backup_button")
                 )

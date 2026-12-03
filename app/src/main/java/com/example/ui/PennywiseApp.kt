@@ -160,7 +160,7 @@ private fun tabTitle(tab: Int): String = when (tab) {
     BADGES_SCREEN -> "Badges"
     CHALLENGES_SCREEN -> "Challenges"
     RECURRING_SCREEN -> "Recurring payments"
-    else -> "Pennywise"
+    else -> "Argus"
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

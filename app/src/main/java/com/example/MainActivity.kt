@@ -126,7 +126,7 @@ class MainActivity : FragmentActivity() {
         })
         prompt.authenticate(
             BiometricPrompt.PromptInfo.Builder()
-                .setTitle("Unlock Pennywise")
+                .setTitle("Unlock Argus")
                 .setSubtitle("Use your fingerprint, face or phone PIN")
                 .setAllowedAuthenticators(AppLockStore.AUTHENTICATORS)
                 .build()

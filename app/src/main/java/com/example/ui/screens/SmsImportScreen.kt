@@ -218,7 +218,7 @@ private fun PermissionStep(onGranted: () -> Unit, error: String? = null, onPickS
         item {
             SectionHeader(
                 title = "Import spending from your bank SMS",
-                subtitle = "Pennywise needs permission to read SMS to find your Kotak and BOI transaction alerts."
+                subtitle = "Argus needs permission to read SMS to find your Kotak and BOI transaction alerts."
             )
         }
         item {
@@ -421,7 +421,7 @@ private fun ReviewStep(
             if (plan.candidateCount == 0) {
                 item {
                     Text(
-                        if (plan.statement != null) "Nothing new in this statement: everything in it is already in Pennywise."
+                        if (plan.statement != null) "Nothing new in this statement: everything in it is already in Argus."
                         else "No new Kotak or BOI transactions in this period.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant

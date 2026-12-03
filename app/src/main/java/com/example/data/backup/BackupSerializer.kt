@@ -60,7 +60,7 @@ data class PhoneSettings(
     val categoryStyles: Map<String, CategoryStyle> = emptyMap()
 )
 
-/** Thrown when a file is not a readable Pennywise backup. The message is user-facing. */
+/** Thrown when a file is not a readable Argus backup. The message is user-facing. */
 class InvalidBackupException(message: String) : Exception(message)
 
 /**
@@ -70,6 +70,7 @@ class InvalidBackupException(message: String) : Exception(message)
 object BackupSerializer {
 
     const val FORMAT_VERSION = 1
+    // Kept as "pennywise" (the app's former name) so backups made before the rename still restore.
     private const val APP_ID = "pennywise"
 
     fun toJson(data: BackupData): String {
@@ -301,11 +302,11 @@ object BackupSerializer {
         try {
             val root = JSONObject(json)
             if (root.optString("app") != APP_ID) {
-                throw InvalidBackupException("This file is not a Pennywise backup")
+                throw InvalidBackupException("This file is not an Argus backup")
             }
             val version = root.optInt("formatVersion", -1)
             if (version < 1 || version > FORMAT_VERSION) {
-                throw InvalidBackupException("This backup was made by a newer version of Pennywise")
+                throw InvalidBackupException("This backup was made by a newer version of Argus")
             }
 
             val transactions = root.getJSONArray("transactions").objects().map { o ->

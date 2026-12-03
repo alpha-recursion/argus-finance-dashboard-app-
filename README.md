@@ -1,8 +1,8 @@
-# Pennywise
+# Argus
 
 **Know where every rupee goes, without typing every rupee.**
 
-Pennywise is a personal finance app for Android, built for people who pay mostly through UPI
+Argus is a personal finance app for Android, built for people who pay mostly through UPI
 (Google Pay, PhonePe, Paytm). It picks up spending from bank SMS alerts and statements, shows
 where the money goes, and helps you plan income, budgets and savings. Everything stays on the
 phone: there is no account, no server and no tracking.

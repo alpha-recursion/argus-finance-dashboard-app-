@@ -72,7 +72,7 @@ import com.example.ui.theme.Track
 import com.example.ui.theme.TrackSoft
 
 /**
- * Pennywise design system: the only building blocks screens should use for cards, buttons,
+ * Argus design system: the only building blocks screens should use for cards, buttons,
  * chips, fields and rows, so spacing, shapes and type stay consistent everywhere.
  */
 object Space {

@@ -23,6 +23,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Pennywise"
+rootProject.name = "Argus"
 
 include(":app")
