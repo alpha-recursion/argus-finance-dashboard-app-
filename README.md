@@ -11,6 +11,7 @@ phone: there is no account, no server and no tracking.
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF)
 ![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4)
 ![Version](https://img.shields.io/badge/version-1.0.1-0B51D9)
+![License](https://img.shields.io/badge/license-AGPL--3.0-blue)
 
 ---
 
@@ -145,6 +146,14 @@ There are 210 unit tests covering SMS parsing, statement import, budgets, goals,
 ---
 
 ## License
+
+Copyright (C) 2026 alpha-recursion
+
+Argus is free software: you can redistribute it and/or modify it under the terms of the
+[GNU Affero General Public License v3.0](LICENSE) as published by the Free Software Foundation.
+It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
+implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+[LICENSE](LICENSE) file for details.
 
 The Plus Jakarta Sans font is licensed under the SIL Open Font License 1.1
 (see `licenses/OFL-PlusJakartaSans.txt`).
